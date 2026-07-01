@@ -1,0 +1,144 @@
+.payment-page{
+    width:100%;
+    height:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:60px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.45),
+        rgba(0,0,0,.45)
+    ),
+    url("../../assets/bg_movies.png");
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* Mobile */
+
+.mobile-side{
+    width:280px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.mobile-img{
+    width:220px;
+    height:auto;
+
+    filter:
+    drop-shadow(
+        0 8px 15px rgba(0,0,0,.5)
+    );
+}
+
+/* Right Side */
+
+.payment-side{
+    width:550px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.connect-title{
+    color:#fff;
+    font-size:28px;
+    font-weight:700;
+
+    margin-bottom:15px;
+}
+
+.payment-box{
+    width:500px;
+    min-height:420px;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(70,15,15,.95),
+        rgba(10,0,0,.98)
+    );
+
+    border-radius:25px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.5);
+}
+
+.payment-title{
+    color:#fff;
+    font-size:28px;
+    font-weight:700;
+
+    margin-bottom:15px;
+}
+
+.qr-btn{
+    border:none;
+    outline:none;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ff2d2d,
+        #ff6b6b
+    );
+
+    color:#fff;
+
+    font-size:18px;
+    font-weight:700;
+
+    padding:12px 35px;
+
+    border-radius:15px;
+
+    margin-bottom:20px;
+}
+
+.qr-card{
+    width:300px;
+    height:300px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    margin:auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+.qr-image{
+    width:250px;
+    height:250px;
+
+    object-fit:contain;
+}
+
+.loading-box,
+.error-box{
+    color:#444;
+    font-size:14px;
+    font-weight:600;
+    text-align:center;
+
+    padding:10px;
+}

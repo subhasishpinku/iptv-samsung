@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Loading Video</title>
+
+<link rel="stylesheet" type="text/css" href="css/videoplayer.css"/>
+ 
+</head>
+
+<body>
+
+<video
+    id="video"
+    autoplay
+    playsinline
+    webkit-playsinline
+    preload="auto">
+</video>
+
+<div id="status">Loading...</div>
+
+<script>
+
+const video = document.getElementById("video");
+const statusText = document.getElementById("status");
+
+const VIDEO_URL = "../assets/loading_video.mp4";
+
+video.src = VIDEO_URL;
+
+video.addEventListener("loadedmetadata", () => {
+    statusText.textContent = "Video Loaded";
+    console.log("Video Loaded");
+});
+
+video.addEventListener("canplay", async () => {
+    try{
+        await video.play();
+        statusText.textContent = "";
+        console.log("Playing");
+    }catch(e){
+        console.error("Play Error:", e);
+        statusText.textContent = "Play Error";
+    }
+});
+
+video.addEventListener("ended", () => {
+    console.log("Video Finished");
+window.location.href = "../LoginScreen/loginscreem.html";
+});
+
+video.addEventListener("error", () => {
+
+    const err = video.error;
+
+    console.error("Video Error:", err);
+
+    let msg = "Unknown Error";
+
+    if(err){
+        switch(err.code){
+            case MediaError.MEDIA_ERR_ABORTED:
+                msg = "MEDIA_ERR_ABORTED";
+                break;
+
+            case MediaError.MEDIA_ERR_NETWORK:
+                msg = "MEDIA_ERR_NETWORK";
+                break;
+
+            case MediaError.MEDIA_ERR_DECODE:
+                msg = "MEDIA_ERR_DECODE (Codec Not Supported)";
+                break;
+
+            case MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                msg = "MEDIA_ERR_SRC_NOT_SUPPORTED";
+                break;
+        }
+    }
+
+    statusText.textContent = msg;
+});
+
+fetch(VIDEO_URL)
+.then(r=>{
+    console.log("Video File Status:", r.status);
+
+    if(!r.ok){
+        statusText.textContent =
+            "File Not Found (" + r.status + ")";
+    }
+})
+.catch(e=>{
+    console.error(e);
+    statusText.textContent = "Cannot Load Video";
+});
+
+</script>
+
+</body>
+</html>

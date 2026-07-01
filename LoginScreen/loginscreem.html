@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Login Screen</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="overlay">
+<div class="top-logos">
+
+    <div class="logo-track">
+
+        <!-- Duplicate Set 1 -->
+        <img src="../assets/logo.png">
+        <img src="../assets/logo.png">
+        <img src="../assets/logo.png">
+        <img src="../assets/logo.png">
+
+        <!-- Duplicate Set 2 -->
+        <img src="../assets/logo.png">
+        <img src="../assets/logo.png">
+        <img src="../assets/logo.png">
+        <img src="../assets/logo.png">
+
+    </div>
+
+</div>
+
+    <div class="container">
+
+        <div class="qr-box">
+
+            <div class="qr">
+                <img src="../assets/qr_code.png">
+            </div>
+
+            <h2>Sign in with QR Code</h2>
+
+            <p>Scan this QR code with your phone</p>
+            <p>to sign in instantly</p>
+
+            <button id="refreshBtn">
+                Refresh QR Code
+            </button>
+
+        </div>
+
+        <div class="login-box">
+
+            <h1>Sign In</h1>
+
+            <input
+			    id="phoneInput"
+			    type="tel"
+			    inputmode="numeric"
+			    pattern="[0-9]*"
+			    maxlength="10"
+			    placeholder="Enter Phone Number">
+
+            <button
+                id="signInBtn"
+                class="signin-btn">
+                Sign In
+            </button>
+
+           <div class="bottom-row">
+
+			    <label for="rememberMe">
+			        <input
+			            id="rememberMe"
+			            type="checkbox">
+			        Remember me
+			    </label>
+			
+			    <span>Forgot Password</span>
+			
+			</div>
+            <p class="signup">
+                New here? Sign up now.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <script type="text/javascript" src="js/loginscreem.js"></script>
+
+
+</body>
+
+</html>

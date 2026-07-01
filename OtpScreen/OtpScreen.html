@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <link rel="stylesheet" href="css/otp.css">
+   
+</head>
+<body>
+
+    <div class="overlay">
+        <div class="otp-card">
+
+            <div class="back-btn">
+                &#8592;
+            </div>
+        <!-- Exit Dialog -->
+        <div id="exitDialog" class="exit-dialog hidden">
+            <div class="dialog-box">
+                <h2>Exit OTP Verification?</h2>
+                <p>Are you sure you want to go back?</p>
+
+                <div class="dialog-buttons">
+                    <button id="noBtn" class="dialog-btn">No</button>
+                    <button id="yesBtn" class="dialog-btn selected">Yes</button>
+                </div>
+            </div>
+        </div>
+            <h1>OTP Verification</h1>
+
+            <p class="subtitle">
+  			  Enter the 4-digit OTP sent to
+	    	</p>
+
+          <div class="mobile-number" id="mobileNumber">
+          </div>
+
+            <div class="otp-container">
+             <input type="tel" maxlength="1" class="otp-input" inputmode="numeric">
+               <input type="tel" maxlength="1" class="otp-input" inputmode="numeric">
+                <input type="tel" maxlength="1" class="otp-input" inputmode="numeric">
+                <input type="tel" maxlength="1" class="otp-input" inputmode="numeric">
+            </div>
+
+            <div class="timer" id="timer">
+                00:20
+            </div>
+
+            <button class="verify-btn" onclick="verifyOTP()">
+                Verify OTP
+            </button>
+
+        </div>
+    </div>
+
+    <script src="js/otp.js"></script>
+
+</body>
+</html>

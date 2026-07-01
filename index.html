@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="full-screen" content="yes">
+<title>BACBPL IPTV</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    position: fixed;
+}
+
+/* FULL SCREEN FIX FOR TIZEN */
+#player {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    background: #000;
+    z-index: 1;
+}
+
+/* Video container fix */
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* INFO BOX */
+#info {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 1000;
+    color: #fff;
+    background: rgba(0,0,0,0.85);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 24px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-weight: bold;
+    border-left: 5px solid #ff6b35;
+    pointer-events: none;
+}
+
+#numberInput {
+    position: absolute;
+    top: 100px;
+    left: 30px;
+    z-index: 1000;
+    color: #ffcc00;
+    background: rgba(0,0,0,0.9);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 32px;
+    display: none;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* Remote hint */
+.remote-hint {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0,0,0,0.6);
+    color: #aaa;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-family: monospace;
+    z-index: 1000;
+}
+
+/* Loading spinner */
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.9);
+    padding: 20px 40px;
+    border-radius: 15px;
+    z-index: 2000;
+    display: none;
+    text-align: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255,255,255,0.3);
+    border-top: 5px solid #ff6b35;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: white;
+    font-size: 18px;
+    font-family: monospace;
+}
+
+/* Error message */
+.error-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,0,0,0.9);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    font-size: 20px;
+    text-align: center;
+    z-index: 2000;
+    display: none;
+    max-width: 80%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="info">Loading...</div>
+<div id="numberInput"></div>
+<div class="remote-hint">▲/▼ Channel | ◀/▶ Volume | OK Menu</div>
+<div id="loading" class="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading Stream...</div>
+</div>
+<div id="errorMsg" class="error-msg"></div>
+
+<video id="player" autoplay playsinline webkit-playsinline></video>
+
+<!-- HLS.js for stream support -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<script>
+// Configuration
+const API_URL = "https://iptv.yogayog.net/api/getChannels";
+
+// DOM Elements
+const video = document.getElementById("player");
+const info = document.getElementById("info");
+const numberInput = document.getElementById("numberInput");
+const loading = document.getElementById("loading");
+const errorMsg = document.getElementById("errorMsg");
+
+// State
+let channels = [];
+let currentIndex = 0;
+let hls = null;
+let infoTimer = null;
+let numberTimer = null;
+let enteredNumber = "";
+let currentRetryCount = 0;
+
+// Tizen specific: Force fullscreen
+function forceFullscreen() {
+    try {
+        // Method 1: Web API
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+        }
+        // Method 2: Tizen specific
+        if (window.webkit && window.webkit.messageHandlers) {
+            // Tizen webview
+        }
+        // Method 3: Force video size
+        video.style.width = '100%';
+        video.style.height = '100%';
+        video.style.objectFit = 'cover';
+    } catch(e) {
+        console.log('Fullscreen error:', e);
+    }
+}
+
+// Show/hide loading
+function showLoading(show, text = 'Loading Stream...') {
+    if (show) {
+        document.querySelector('.loading-text').innerText = text;
+        loading.style.display = 'block';
+    } else {
+        loading.style.display = 'none';
+    }
+}
+
+// Show error
+function showError(msg, duration = 5000) {
+    errorMsg.innerText = msg;
+    errorMsg.style.display = 'block';
+    setTimeout(() => {
+        errorMsg.style.display = 'none';
+    }, duration);
+}
+
+// Update channel info
+function showInfo() {
+    info.style.display = "block";
+    clearTimeout(infoTimer);
+    infoTimer = setTimeout(() => {
+        info.style.display = "none";
+    }, 4000);
+}
+
+// Load channels from API
+async function loadChannels() {
+    try {
+        info.innerText = "Loading channels...";
+        showInfo();
+        
+        const response = await fetch(API_URL);
+        channels = await response.json();
+        
+        if (!channels || channels.length === 0) {
+            info.innerText = "No Channels Found";
+            return;
+        }
+        
+        console.log(`Loaded ${channels.length} channels`);
+        playChannel(0);
+        
+    } catch(error) {
+        console.error("API Error:", error);
+        info.innerText = "API Error - Retrying...";
+        showInfo();
+        setTimeout(loadChannels, 10000);
+    }
+}
+
+// Destroy HLS instance
+function destroyHLS() {
+    if (hls) {
+        try {
+            hls.destroy();
+        } catch(e) {}
+        hls = null;
+    }
+}
+
+// Play channel with HLS.js
+function playWithHLS(url) {
+    return new Promise((resolve, reject) => {
+        if (!Hls.isSupported()) {
+            reject(new Error('HLS not supported'));
+            return;
+        }
+        
+        destroyHLS();
+        
+        hls = new Hls({
+            debug: false,
+            enableWorker: false,
+            lowLatencyMode: true,
+            manifestLoadingTimeOut: 10000,
+            levelLoadingTimeOut: 10000,
+            fragLoadingTimeOut: 20000,
+            startLevel: 0,
+            abrEwmaDefaultEstimate: 1000000
+        });
+        
+        hls.loadSource(url);
+        hls.attachMedia(video);
+        
+        const timeout = setTimeout(() => reject(new Error('Timeout')), 15000);
+        
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            clearTimeout(timeout);
+            video.play().then(() => resolve(true)).catch(reject);
+        });
+        
+        hls.on(Hls.Events.ERROR, (event, data) => {
+            if (data.fatal) {
+                clearTimeout(timeout);
+                reject(new Error(data.details));
+            }
+        });
+    });
+}
+
+// Main play function
+async function playChannel(index) {
+    if (index < 0 || index >= channels.length) return;
+    
+    currentIndex = index;
+    const channel = channels[index];
+    const streamUrl = channel.streamUrl;
+    
+    // Update UI
+    info.innerText = `${channel.local_number} - ${channel.name}`;
+    showInfo();
+    showLoading(true, `Loading ${channel.name}...`);
+    
+    // Reset video
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    destroyHLS();
+    
+    // Small delay
+    await new Promise(r => setTimeout(r, 200));
+    
+    try {
+        // Check if URL is HLS
+        if (streamUrl.includes('.m3u8')) {
+            await playWithHLS(streamUrl);
+        } else {
+            video.src = streamUrl;
+            await video.play();
+        }
+        
+        showLoading(false);
+        currentRetryCount = 0;
+        console.log(`✅ Playing: ${channel.name}`);
+        
+        // Force fullscreen after playback starts
+        setTimeout(forceFullscreen, 500);
+        
+    } catch(error) {
+        showLoading(false);
+        console.error(`Play error for ${channel.name}:`, error);
+        
+        if (currentRetryCount < 3) {
+            currentRetryCount++;
+            showError(`Retrying ${channel.name} (${currentRetryCount}/3)...`, 2000);
+            setTimeout(() => playChannel(index), 5000);
+        } else {
+            currentRetryCount = 0;
+            showError(`Cannot play ${channel.name}. Try next channel.`, 5000);
+        }
+    }
+}
+
+// Navigation functions
+function nextChannel() {
+    currentIndex++;
+    if (currentIndex >= channels.length) currentIndex = 0;
+    playChannel(currentIndex);
+}
+
+function previousChannel() {
+    currentIndex--;
+    if (currentIndex < 0) currentIndex = channels.length - 1;
+    playChannel(currentIndex);
+}
+
+// Volume control
+function volumeUp() {
+    if (video.volume < 0.95) {
+        video.volume = Math.min(1, video.volume + 0.1);
+        showTemporaryInfo(`Volume: ${Math.round(video.volume * 100)}%`);
+    }
+}
+
+function volumeDown() {
+    if (video.volume > 0.05) {
+        video.volume = Math.max(0, video.volume - 0.1);
+        showTemporaryInfo(`Volume: ${Math.round(video.volume * 100)}%`);
+    }
+}
+
+function showTemporaryInfo(msg) {
+    const originalText = info.innerText;
+    info.innerText = msg;
+    info.style.display = 'block';
+    clearTimeout(infoTimer);
+    infoTimer = setTimeout(() => {
+        info.innerText = originalText;
+        setTimeout(() => info.style.display = 'none', 2000);
+    }, 1500);
+}
+
+// Channel number input
+function processChannelNumber() {
+    if (enteredNumber === "") return;
+    
+    const index = channels.findIndex(c => c.local_number === enteredNumber);
+    
+    if (index !== -1) {
+        playChannel(index);
+    } else {
+        showTemporaryInfo(`Channel ${enteredNumber} not found`);
+    }
+    
+    enteredNumber = "";
+    numberInput.style.display = "none";
+}
+
+function handleNumber(num) {
+    enteredNumber += num;
+    numberInput.innerText = `Channel: ${enteredNumber}`;
+    numberInput.style.display = "block";
+    
+    clearTimeout(numberTimer);
+    numberTimer = setTimeout(processChannelNumber, 1500);
+}
+
+// Remote control handling (Tizen compatible)
+document.addEventListener("keydown", (e) => {
+    const key = e.keyCode;
+    
+    switch(key) {
+        // Channel Up/Down
+        case 38: // Up
+        case 33: // Page Up
+            e.preventDefault();
+            previousChannel();
+            break;
+            
+        case 40: // Down
+        case 34: // Page Down
+            e.preventDefault();
+            nextChannel();
+            break;
+            
+        // Volume control
+        case 37: // Left
+            e.preventDefault();
+            volumeDown();
+            break;
+            
+        case 39: // Right
+            e.preventDefault();
+            volumeUp();
+            break;
+            
+        // Number keys
+        case 48: case 49: case 50: case 51: case 52:
+        case 53: case 54: case 55: case 56: case 57:
+            const num = String.fromCharCode(key);
+            handleNumber(num);
+            break;
+            
+        // Play/Pause
+        case 13: // Enter
+        case 32: // Space
+            e.preventDefault();
+            if (video.paused) {
+                video.play().catch(console.error);
+            } else {
+                video.pause();
+            }
+            break;
+            
+        // Return/Exit
+        case 27: // ESC
+            if (window.tizen) {
+                window.tizen.application.getCurrentApplication().exit();
+            }
+            break;
+    }
+});
+
+// Video event listeners
+video.addEventListener('loadedmetadata', () => {
+    console.log(`Resolution: ${video.videoWidth}x${video.videoHeight}`);
+    // Force video to full size
+    video.style.width = '100%';
+    video.style.height = '100%';
+});
+
+video.addEventListener('playing', () => {
+    console.log('Video playing');
+    showLoading(false);
+    forceFullscreen();
+});
+
+video.addEventListener('waiting', () => {
+    showLoading(true, 'Buffering...');
+});
+
+video.addEventListener('error', () => {
+    const error = video.error;
+    if (error && error.code !== 1) {
+        console.log('Video error:', error.code);
+        showError(`Playback error: Code ${error.code}`, 3000);
+    }
+});
+
+// Tizen specific: App lifecycle
+window.addEventListener('load', () => {
+    console.log('App loaded');
+    forceFullscreen();
+    loadChannels();
+});
+
+// Handle visibility change
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && video.paused && video.src) {
+        video.play().catch(console.error);
+    }
+});
+
+// Cleanup on unload
+window.addEventListener('beforeunload', () => {
+    destroyHLS();
+});
+
+// Additional fullscreen fix for Tizen
+setTimeout(forceFullscreen, 1000);
+setTimeout(forceFullscreen, 3000);
+</script>
+</body>
+</html>

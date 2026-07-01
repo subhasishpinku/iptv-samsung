@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080">
+<title>Samsung TV IPTV</title>
+
+<link rel="stylesheet" href="css/Dashboard.css">
+<link rel="stylesheet" href="../Account/css/account.css">
+<link rel="stylesheet" href="../Payment/css/payment.css">
+<link rel="stylesheet" href="../Help/css/help.css">
+</head>
+
+<body>
+
+<div id="sidebar" class="sidebar">
+
+    <div class="logo">
+        ✕
+    </div>
+
+    <ul id="menuList">
+
+        <li class="menu-item active" onclick="window.location.href='../../index1.html'">
+            <span class="icon">📺</span>
+            <span class="title">Live TV</span>
+        </li>
+
+        <li class="menu-item">
+            <span class="icon">🎬</span>
+            <span class="title">OTT</span>
+        </li>
+
+        <li class="menu-item">
+            <span class="icon">📂</span>
+            <span class="title">Genre</span>
+        </li>
+
+        <li class="menu-item has-submenu">
+            <span class="icon">⚙️</span>
+            <span class="title">Settings</span>
+
+            <ul class="submenu">
+                <li class="submenu-item active">
+                    <span class="icon">👤</span>
+                    <span class="title">Account</span>
+                </li>
+                <li class="submenu-item">
+                    <span class="icon">💳</span>
+                    <span class="title">Payment</span>
+                </li>
+            </ul>
+        </li>
+
+         <li class="menu-item">
+            <span class="icon">❓</span>
+            <span class="title">Help</span>
+        </li>
+
+	    <li class="menu-item logout-item">
+	    <span class="icon">↪</span>
+	    <span class="title">Logout</span>
+		</li>
+
+    </ul>
+
+</div>
+
+<div id="content" class="content">
+    <h1 id="pageTitle">Live TV</h1>
+
+    <div id="channelContainer" class="card-container grid-display">
+    </div>
+    
+    <div id="ottContainer" class="coming-soon hidden">
+        <h2>🎬 OTT</h2>
+        <p>Coming Soon...</p>
+    </div>
+    
+    <div id="genreContainer" class="card-container hidden">
+    </div>
+</div>
+
+<script src="js/Dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns:tizen="http://tizen.org/ns/widgets" xmlns="http://www.w3.org/ns/widgets" id="http://yourdomain/BACBPLIPTV" version="1.0.1" viewmodes="maximized">
+    <tizen:application id="bmUxIjNjf7.BACBPLIPTV" package="bmUxIjNjf7" required_version="2.3"/>
+    <content src="splash.html"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <icon src="icon.png"/>
+ 
+    <tizen:metadata key="http://tizen.org/metadata/app_ui_type/base_screen_resolution" value="extensive"/>
+    <name>BACBPLIPTV</name>
+       <!-- Entry Page -->
+  
+    <tizen:profile name="tv-samsung"/>
+    
+
+    <!-- Features -->
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <feature name="http://tizen.org/feature/network.wifi"/>
+
+    <!-- Network Access -->
+    <access origin="*" subdomains="true"/>
+    <tizen:allow-navigation>*</tizen:allow-navigation>
+
+    <!-- Privileges -->
+    <tizen:privilege name="http://tizen.org/privilege/productinfo"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/productinfo"/>
+    <tizen:privilege name="http://tizen.org/privilege/systeminfo"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/network.get"/>
+    <tizen:privilege name="http://tizen.org/privilege/avplay"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/display"/>
+
+    <!-- TV Settings - FIXED: Removed background-support="enable" -->
+    <tizen:setting
+        screen-orientation="landscape"
+        context-menu="disable"
+        encryption="disable"
+        install-location="auto"
+        hwkey-event="enable"/>
+
+    <!-- Full HD Resolution -->
+       <!--  
+       <tizen:metadata
+        key="http://tizen.org/metadata/app_ui_type/base_screen_resolution"
+        value="1920x1080"/>
+       -->
+    
+</widget>

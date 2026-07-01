@@ -1,0 +1,798 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #06111f;
+    font-family: Arial, sans-serif;
+    display: flex;
+}
+
+/* ======================== SIDEBAR - FIXED WIDTH ======================== */
+.sidebar {
+    width: 240px !important;
+    min-width: 240px !important;
+    max-width: 240px !important;
+    flex: 0 0 240px !important;
+    background: #08101d;
+    transition: 0.3s;
+    padding-top: 20px;
+    overflow-y: auto;
+    height: 100vh;
+    border-right: 1px solid #1a2a3a;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #08101d;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 2px;
+}
+
+.sidebar.collapsed {
+    width: 80px !important;
+    min-width: 80px !important;
+    max-width: 80px !important;
+    flex: 0 0 80px !important;
+}
+
+.sidebar.collapsed .title {
+    display: none;
+}
+
+.sidebar.collapsed .submenu {
+    display: none !important;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background: red;
+    color: #fff;
+    font-size: 30px;
+    text-align: center;
+    line-height: 60px;
+    margin: 10px auto;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+#menuList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item {
+    color: #fff;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.menu-item:hover {
+    background: rgba(255, 0, 0, 0.15);
+}
+
+.menu-item .icon {
+    display: inline-block;
+    width: 40px;
+    text-align: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.menu-item .title {
+    margin-left: 10px;
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.menu-item.active:not(.has-submenu) {
+    background: #ff0000 !important;
+    border-radius: 8px;
+    color: #fff !important;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.menu-item.selected {
+    background: #ff0000 !important;
+    border-radius: 8px;
+    color: #fff !important;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+}
+
+.menu-item.active.has-submenu {
+    background: transparent !important;
+}
+
+/* ======================== LOGOUT SPECIAL STYLES ======================== */
+.menu-item.logout-item {
+    border-top: 2px solid #444;
+    margin-top: 10px;
+    padding-top: 15px;
+}
+
+.menu-item.logout-item .icon {
+    color: #ff6666;
+}
+
+.menu-item.logout-item.active,
+.menu-item.logout-item.selected {
+    background: #ff0000 !important;
+    border-radius: 8px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+}
+
+.menu-item.logout-item.active .icon,
+.menu-item.logout-item.selected .icon {
+    color: #ffffff !important;
+}
+
+.menu-item.logout-item:hover {
+    background: rgba(255, 0, 0, 0.3);
+}
+
+/* ======================== SUBMENU ======================== */
+.has-submenu {
+    display: block;
+}
+
+.has-submenu .submenu {
+    display: none;
+    list-style: none;
+    margin-top: 10px;
+    margin-left: 40px;
+    padding: 0;
+}
+
+.has-submenu.open .submenu {
+    display: block;
+}
+
+.has-submenu.open .title {
+    color: #ff4444;
+}
+
+.submenu-item {
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 18px;
+    background: #13253c;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.submenu-item:hover {
+    background: #1d3557;
+}
+
+.submenu-item.active {
+    background: red !important;
+    color: #fff !important;
+    border-radius: 6px;
+    border: 2px solid #ff4444;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+.submenu-item .icon {
+    width: 30px;
+    font-size: 16px;
+}
+
+.submenu-item .title {
+    font-size: 16px;
+}
+
+/* ======================== CONTENT - FIXED WIDTH ======================== */
+.content {
+    flex: 1;
+    width: calc(100vw - 240px);
+    max-width: calc(100vw - 240px);
+    min-width: 0;
+    padding: 30px 40px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ======================== PAGE TITLE ======================== */
+.content h1 {
+    color: white;
+    margin-bottom: 25px;
+    font-size: 36px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* ======================== DISPLAY UTILITY CLASSES ======================== */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+.grid-display {
+    display: grid !important;
+}
+
+.flex-display {
+    display: flex !important;
+}
+
+/* ======================== CARD CONTAINER ======================== */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    overflow-y: auto;
+    padding-right: 10px;
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+}
+
+.card-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.card-container::-webkit-scrollbar-track {
+    background: #0a1a2a;
+    border-radius: 3px;
+}
+
+.card-container::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 3px;
+}
+
+/* ======================== CARD ======================== */
+.card {
+    position: relative;
+    height: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #13253c;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: 0.3s;
+    border: 3px solid transparent;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+}
+
+.channel-name {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.channel-number {
+    color: #ddd;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.focused-card {
+    border: 4px solid red;
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+}
+
+/* ======================== OTT CONTAINER ======================== */
+#ottContainer {
+    width: 100%;
+    max-width: 100%;
+    height: calc(100vh - 120px);
+    overflow: hidden;
+    position: relative;
+}
+
+#ottContainer > * {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.coming-soon {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.coming-soon h2 {
+    font-size: 60px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ff4444, #ff8800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.coming-soon p {
+    font-size: 40px;
+    color: #888;
+}
+
+/* ======================== GENRE CONTAINER ======================== */
+#genreContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    overflow-y: auto;
+    padding-right: 10px;
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+}
+
+#genreContainer::-webkit-scrollbar {
+    width: 6px;
+}
+
+#genreContainer::-webkit-scrollbar-track {
+    background: #0a1a2a;
+    border-radius: 3px;
+}
+
+#genreContainer::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 3px;
+}
+
+/* ======================== ACCOUNT PAGE ======================== */
+#ottContainer .account-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    padding: 5px 10px 15px 5px !important;
+    max-height: calc(100vh - 180px) !important;
+    overflow-y: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#ottContainer .account-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+#ottContainer .account-grid::-webkit-scrollbar-track {
+    background: #0a1a2a;
+    border-radius: 3px;
+}
+
+#ottContainer .account-grid::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 3px;
+}
+
+#ottContainer .account-card {
+    background: #181818;
+    border-radius: 14px;
+    min-height: 70px;
+    color: #fff;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+    cursor: pointer;
+    border: 3px solid transparent;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#ottContainer .account-card:hover {
+    transform: scale(1.02);
+}
+
+#ottContainer .account-card .icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+#ottContainer .account-card h3 {
+    font-size: 15px;
+    margin: 0;
+    font-weight: 600;
+}
+
+#ottContainer .account-card p {
+    margin-top: 2px;
+    color: #9c9c9c;
+    font-size: 11px;
+}
+
+#ottContainer .account-card.focused {
+    border: 3px solid red;
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+}
+
+/* ======================== HELP PAGE ======================== */
+#ottContainer .help-page {
+    width: 100%;
+    height: 100%;
+    padding: 25px 40px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.85), rgba(0, 10, 30, 0.85));
+    overflow-y: auto;
+}
+
+#ottContainer .help-page::-webkit-scrollbar {
+    width: 6px;
+}
+
+#ottContainer .help-page::-webkit-scrollbar-track {
+    background: #1a1a2a;
+    border-radius: 3px;
+}
+
+#ottContainer .help-page::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 3px;
+}
+
+/* ======================== PAYMENT PAGE ======================== */
+#ottContainer .payment-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45));
+    background-size: cover;
+    background-position: center;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+#ottContainer .payment-page .mobile-side {
+    width: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#ottContainer .payment-page .mobile-img {
+    width: 220px;
+    height: auto;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,.5));
+}
+
+#ottContainer .payment-page .payment-side {
+    width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#ottContainer .payment-page .connect-title {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+#ottContainer .payment-page .payment-box {
+    width: 500px;
+    min-height: 420px;
+    background: linear-gradient(180deg, rgba(70,15,15,.95), rgba(10,0,0,.98));
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,.5);
+}
+
+#ottContainer .payment-page .payment-title {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+#ottContainer .payment-page .qr-btn {
+    border: none;
+    outline: none;
+    background: linear-gradient(90deg, #ff2d2d, #ff6b6b);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 12px 35px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+#ottContainer .payment-page .qr-card {
+    width: 300px;
+    height: 300px;
+    background: #fff;
+    border-radius: 20px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#ottContainer .payment-page .qr-image {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+}
+
+#ottContainer .payment-page .loading-box,
+#ottContainer .payment-page .error-box {
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+}
+
+/* ======================== MODAL ======================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.modal-box {
+    width: 700px;
+    max-width: 90vw;
+    max-height: 80vh;
+    background: #13253c;
+    border-radius: 15px;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.modal-box h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.modal-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-box::-webkit-scrollbar-track {
+    background: #0a1a2a;
+    border-radius: 3px;
+}
+
+.modal-box::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 3px;
+}
+
+/* ======================== CATEGORY ======================== */
+.category-item {
+    color: #fff;
+    background: #1d3557;
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 20px;
+}
+
+.category-item:hover {
+    transform: scale(1.02);
+}
+
+.category-item.active {
+    border: 3px solid red;
+    background: #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+/* ======================== FOCUS INDICATORS ======================== */
+.focused {
+    outline: 3px solid #ff0000;
+    outline-offset: 2px;
+}
+
+/* ======================== RESPONSIVE ======================== */
+@media (max-width: 1400px) {
+    .card-container,
+    #genreContainer {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    #ottContainer .account-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 200px !important;
+        min-width: 200px !important;
+        max-width: 200px !important;
+        flex: 0 0 200px !important;
+    }
+    
+    .sidebar.collapsed {
+        width: 70px !important;
+        min-width: 70px !important;
+        max-width: 70px !important;
+        flex: 0 0 70px !important;
+    }
+    
+    .content {
+        width: calc(100vw - 200px);
+        max-width: calc(100vw - 200px);
+    }
+    
+    .card-container,
+    #genreContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    #ottContainer .account-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+    
+    .content h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 60px !important;
+        min-width: 60px !important;
+        max-width: 60px !important;
+        flex: 0 0 60px !important;
+    }
+    
+    .sidebar .title {
+        display: none;
+    }
+    
+    .sidebar.collapsed {
+        width: 60px !important;
+        min-width: 60px !important;
+        max-width: 60px !important;
+        flex: 0 0 60px !important;
+    }
+    
+    .content {
+        width: calc(100vw - 60px);
+        max-width: calc(100vw - 60px);
+    }
+    
+    .card-container,
+    #genreContainer {
+        grid-template-columns: 1fr;
+    }
+    
+    #ottContainer .account-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .content {
+        padding: 15px;
+    }
+    
+    .content h1 {
+        font-size: 22px;
+    }
+}
+
+/* ======================== TV SAFE ZONE ======================== */
+@media (min-width: 1920px) {
+    .content {
+        padding: 40px 60px;
+    }
+    
+    .content h1 {
+        font-size: 42px;
+    }
+    
+    .card {
+        height: 260px;
+    }
+}
+
+/* ======================== LOADING ANIMATION ======================== */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #fff;
+    font-size: 24px;
+}
+
+.loading::after {
+    content: "...";
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0% { content: ""; }
+    25% { content: "."; }
+    50% { content: ".."; }
+    75% { content: "..."; }
+}
+
+/* ======================== ERROR STATE ======================== */
+.error {
+    color: #ff4444;
+    text-align: center;
+    padding: 50px;
+    font-size: 24px;
+}
+
+.error button {
+    margin-top: 20px;
+    padding: 10px 30px;
+    background: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+}

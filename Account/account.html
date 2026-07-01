@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Management</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="account-grid">
+
+        <div class="account-card">
+            <div class="icon">🔳</div>
+            <div>
+                <h3 id="partnerRefId">Not Set</h3>
+                <p>Partner Ref ID</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">📍</div>
+            <div>
+                <h3 id="zone">SSSSS</h3>
+                <p>Zone</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🎫</div>
+            <div>
+                <h3 id="serviceNo">123</h3>
+                <p>Service No</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">✉️</div>
+            <div>
+                <h3>Email</h3>
+                <p id="email">subhashis1@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">📞</div>
+            <div>
+                <h3>Mobile</h3>
+                <p id="mobile">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🏠</div>
+            <div>
+                <h3>Address</h3>
+                <p id="address">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">📱</div>
+            <div>
+                <h3>Device ID</h3>
+                <p id="device_id">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">📺</div>
+            <div>
+                <h3>TV Model</h3>
+                <p id="tvModel">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🖥️</div>
+            <div>
+                <h3>Device Name</h3>
+                <p id="device_name">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">⚙️</div>
+            <div>
+                <h3>Platform Version</h3>
+                <p id="platformVersion">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🔧</div>
+            <div>
+                <h3>Firmware</h3>
+                <p id="firmware">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🌐</div>
+            <div>
+                <h3>IP Address</h3>
+                <p id="ipAddress">N/A</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🔗</div>
+            <div>
+                <h3>MAC Address</h3>
+                <p id="macAddress">N/A</p>
+            </div>
+        </div>
+
+        <!-- EDIT PROFILE - Added data-action -->
+	      <div class="account-card" data-action="edit-profile">
+	    <div class="icon">✏️</div>
+	    <div>
+	        <h3>Edit Profile</h3>
+	        <p>Update Account</p>
+	    </div>
+	</div>
+
+        <div class="account-card">
+            <div class="icon">🗺️</div>
+            <div>
+                <h3 id="stateCode">zxcq</h3>
+                <p>State Code</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🔒</div>
+            <div>
+                <h3>Change Password</h3>
+                <p>Security Settings</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">💳</div>
+            <div>
+                <h3>View Subscriptions</h3>
+                <p>Subscription Details</p>
+            </div>
+        </div>
+
+        <div class="account-card">
+            <div class="icon">🚪</div>
+            <div>
+                <h3>Log Out</h3>
+                <p>Exit Account</p>
+            </div>
+        </div>
+
+        <!-- DELETE ACCOUNT - Added data-action -->
+        <div class="account-card" data-action="delete-account">
+        <div class="icon">🗑️</div>
+        <div>
+            <h3>Delete Account</h3>
+            <p>Permanent Remove</p>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- DELETE MODAL -->
+   <div id="deleteModal" class="delete-modal">
+        <div class="delete-box">
+            <h2>Delete Account</h2>
+             <p class="msg1">
+			    Are you sure you want to
+			</p>
+             <p class="msg1">		    
+			    delete your account?
+			</p>           
+                    <!-- 
+                 <p class="msg1">
+			      <p class="msg2">
+			    This action cannot be undone.<br>
+			    All your data will be permanently removed.
+			</p>
+			</p>
+                -->     
+        
+            <div class="delete-actions">
+                <button id="cancelBtn" class="cancel-btn">Cancel</button>
+                <button id="deleteBtn" class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+<div id="editModal" class="edit-modal">
+    <div class="edit-box">
+
+        <h2>Edit Subscriber Information</h2>
+
+        <div class="edit-form">
+
+            <div class="lco-row">
+                <label>Use Alt LCO Code:</label>
+
+                <div class="toggle-buttons">
+                    <button id="lcoNoBtn" class="toggle-btn active">
+                        No (0)
+                    </button>
+
+                    <button id="lcoYesBtn" class="toggle-btn">
+                        Yes (1)
+                    </button>
+                </div>
+            </div>
+
+            <label>Phone (10 digits)</label>
+            <input id="editPhone" type="text">
+
+            <label>Email</label>
+            <input id="editEmail" type="text">
+
+            <label>First Name</label>
+            <input id="editFirstName" type="text">
+
+            <label>Last Name</label>
+            <input id="editLastName" type="text">
+
+            <label>Address</label>
+            <input id="editAddress" type="text">
+
+            <label>Partner Reference ID</label>
+            <input id="editPartnerRefId" type="text">
+
+            <label>Zone</label>
+            <input id="editZone" type="text">
+
+            <label>Service Number</label>
+            <input id="editServiceNo" type="text">
+
+            <label>State Code</label>
+            <input id="editStateCode" type="text">
+
+        </div>
+
+        <div class="edit-actions">
+            <button id="editCancelBtn">
+                Cancel
+            </button>
+
+            <button id="editSaveBtn">
+                Save
+            </button>
+        </div>
+
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
